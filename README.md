@@ -6,6 +6,27 @@
 
 Agent Skills-compatible operator skills built around additive integration, provenance, exact-scope execution, receipts, and creative overbuild.
 
+## Causal Routing Control Plane — SSSS+ Grade
+
+A three-skill control-plane layer now handles autonomous skill selection, counterfactual routing audits, and evidence governance without erasing the identities of the underlying skills.
+
+| ID | Skill | Specialty |
+|---|---|---|
+| SKL-CTL-001 | `master-skill-router` | v3.2 causal routing, A×S gating, cost-aware selection, intervention telemetry |
+| SKL-CTL-002 | `counterfactual-shadow-runner` | route-not-taken audits, fast/full calibration, paired uplift without live-state mutation |
+| SKL-CTL-003 | `skill-evidence-governor` | priors, version decay, verification weighting, admission, quarantine, cross-task transfer |
+
+The control plane follows the repository doctrine:
+
+- **Federate, don't fuse.** Composition does not erase skill identity, provenance, or scope.
+- **Inspect before inventing.** Existing implementations are repaired and finished before replacement is proposed.
+- **Exact scope is load-bearing.** ALL, FULLY, LIVE, CONFIGURED, WIRED, COMPLETE, and other explicit acceptance terms are not silently reduced.
+- **PASS/HOLD instead of fake completion.** Any mandatory blocker keeps the whole target on HOLD.
+- **Receipts survive upgrades.** Routing changes, prior changes, shadow comparisons, and causal claims remain auditable.
+- **Correlation is not causal proof.** v3.2 records intervention type, score margin, propensity context, confounders, and paired uplift where available.
+
+The router lineage is preserved: the operator supplied DeepSeek master-skill-user v1/v2/v3 drafts; the v3.1 evidence engine, structural corrections, and v3.2 causal-routing layer are recorded as derivative evolution rather than ownership replacement.
+
 ## Higgsfield Unlimited Runs — SSSS+ Grade Skills Suite
 
 The first suite is a five-skill Higgsfield layer designed to sit **on top of**, not erase, upstream Higgsfield prompt/runtime doctrine.
@@ -17,7 +38,6 @@ The first suite is a five-skill Higgsfield layer designed to sit **on top of**, 
 | SKL-HGF-003 | `higgsfield-route-lock-guard` | provider/model preservation, anti-downgrade audit |
 | SKL-HGF-004 | `asset-manifest-provenance-ledger` | SHA-256 asset lineage, prompt/model/source receipts |
 | SKL-HGF-005 | `kinetic-cinematic-seamless-looper` | 10–15s hero-loop design and autoplay-safe delivery |
-
 
 ## Recovered Mistral Skill Library
 
@@ -62,13 +82,16 @@ Primary donor/reference chassis:
 
 - O-Side Media: `OSideMedia/higgsfield-ai-prompt-skill`, final v3.42.0, MIT.
 - Higgsfield AI official skills: `higgsfield-ai/skills`, MIT.
+- DeepSeek-authored master-skill-user v1/v2/v3 text supplied by the operator; transformed into the Lokivelli causal-routing control plane with lineage preserved.
 
-Their copyrights remain theirs. Lokivelli additions and modifications remain explicitly identified as additions. See `NOTICE.md` and `PROVENANCE.md`.
+Their copyrights and authorship remain theirs. Lokivelli additions and modifications remain explicitly identified as additions. See `NOTICE.md` and `PROVENANCE.md`.
 
 ## Doctrine
 
 **Underpromise. Overbuild. Fix forever.**
 
 **No updates. Only upgrades.**
+
+**Federate, don't fuse.**
 
 No silent amputation. No ownership laundering. No fake COMPLETE. Preserve receipts.
