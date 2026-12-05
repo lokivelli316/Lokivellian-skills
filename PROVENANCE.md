@@ -18,17 +18,58 @@ Official runtime/skills reference:
 O-Side's repository is archived at final v3.42.0 and its model snapshots are historical.
 When current runtime facts differ, live Higgsfield model/schema discovery is runtime authority.
 
+## Causal routing lineage
+
+Primary donor text:
+- DeepSeek-generated `master-skill-user` v1.0, v2.0, and v3.0 drafts supplied directly by the operator on 2026-12-05.
+
+Operator evolution:
+- v3.1 evidence engine: fast/full route auditing, counterfactual shadow modes, cross-task prior transfer, verification strength, failure-causality isolation, cost calibration, and change-sensitive skill lineage.
+- structural corrections: ambiguity and stakes separated into orthogonal `A0–A4` and `S0–S4`; Wilson lower-bound certification separated from observed-performance drift.
+- v3.2 causal routing: intervention-aware telemetry, score-margin/propensity context, confounder checks, and paired uplift attribution.
+
+Repository transformation:
+- `master-skill-router` — `DERIVED_LOKIVELLI`
+- `counterfactual-shadow-runner` — `DERIVED_LOKIVELLI`
+- `skill-evidence-governor` — `DERIVED_LOKIVELLI`
+
+Lokivelli-specific additions include:
+- exact-scope acceptance boundary;
+- no-silent-amputation rule;
+- inspect-before-rebuild rule;
+- PASS/HOLD completion gate;
+- federate-don't-fuse composition doctrine;
+- receipt-first governance;
+- provenance-preserving admission and promotion rules;
+- explicit causal-confidence handling.
+
+These additions do not erase or relabel the donor authorship of the underlying router concepts.
+
 ## Preservation law
 
-A donor's name, copyright, license, and source commit remain attached to donor-derived work.
+A donor's name, copyright, license, and source commit/version remain attached to donor-derived work.
 
 Promotion from donor/reference material into a Lokivelli derivative must preserve:
-1. source repository;
-2. source commit or version;
-3. original license;
+1. source repository or supplied source identity;
+2. source commit or version when available;
+3. original license when known;
 4. transformation reason;
 5. changed behavior;
 6. unresolved conflicts;
 7. verification receipt.
+
+When a donor license is unknown, mark it `source-dependent` or unresolved. Do not invent a license.
+
+## Fingerprint law
+
+A Lokivelli derivative is allowed to become materially different, but the transformation must be visible.
+
+The fingerprint is additive:
+- preserve the donor;
+- state what changed;
+- preserve exact operator scope;
+- keep receipts;
+- do not claim COMPLETE against a reduced target;
+- federate components instead of flattening them into one anonymous blob.
 
 No ownership laundering.
