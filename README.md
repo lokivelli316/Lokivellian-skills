@@ -38,12 +38,6 @@ SKL-HGF-001 in this repository uses the operator-defined visual frame:
 
 Both are preserved. This repository does not silently redefine one as the other. See `references/MCSLA_NAMESPACE.md`.
 
-## Author
-
-**Robert Michael Earlywine-Lucas (Lokivelli)**
-
-Author of the Lokivelli additions, operator layer, creative-calibration logic, queue/state behavior, route-lock rules, provenance layer, and associated modifications in this repository.
-
 ## Upstream lineage
 
 Primary donor/reference chassis:
