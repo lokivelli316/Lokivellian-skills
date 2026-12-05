@@ -1,0 +1,101 @@
+---
+name: dual-foundation-puzzle-forge
+description: >
+  Your comprehensive puzzle creation engine for the Dual Foundation Canon. This skill generates over 35 different types of puzzles, all infused with authentic Lokivellian terminology and concepts. It's designed to create engaging, educational, and entertaining content that reinforces the themes and ideas of your universe.
+metadata:
+  provenance: MISTRAL_RECOVERED
+  source_document: complete-lokivellian-&-general-skills-directory.pdf
+  source_drive_id: 1LiRFkHMAHEKA5FBxJCmtzSNJ8YvGQ8A-
+  recovery: source-extracted
+---
+
+# dual-foundation-puzzle-forge
+
+## Source-preserved Mistral definition
+
+• dual-foundation-puzzle-forge
+Full Description: Your comprehensive puzzle creation engine for the Dual Foundation Canon.
+This skill generates over 35 different types of puzzles, all infused with authentic Lokivellian
+terminology and concepts. It's designed to create engaging, educational, and entertaining
+content that reinforces the themes and ideas of your universe.
+Key Features:
+35+ Puzzle Types: Including hidden item searches, crosswords, word searches,
+cryptograms, color by numbers, word chains, mazes, logic puzzles, and more
+Dual Puzzle Pages: Standard format of 2 puzzles per page (or 2 comic clips)
+Authentic Content: All puzzles use genuine Lokivellian terminology, characters, and
+concepts
+Educational Design: Puzzles reinforce understanding of Dual Foundation themes
+Difficulty Scaling: Can create puzzles for different skill levels and audiences
+Thematic Organization: Puzzles can be grouped by concept, character, or narrative
+thread
+Custom Puzzle Creation: Can design new puzzle types based on your specifications
+Puzzle Types Available:
+Word-Based: Crosswords, Word Searches, Cryptograms, Anagrams, Word Chains, Fillin-the-Blank
+Visual: Hidden Item Searches, Spot the Difference, Color by Number, Mazes, Pattern
+Recognition
+Logic: Logic Grids, Deductive Reasoning, Sequencing, Matching, Classification
+Comic: 2-clip comics, Story Sequences, Character Dialogues, Visual Narratives
+Mathematical: Number Patterns, Mathematical Puzzles, Code Breaking, Symbol Logic
+Creative: Story Prompts, Drawing Challenges, Creative Writing, Interpretation Exercises
+When to Use:
+Creating puzzle content for Dual Foundation materials
+Generating interactive content for workbooks or standalone publications
+Developing educational materials that teach Lokivellian concepts
+Creating engaging content for fans of your universe
+Producing themed puzzle collections
+Example Use Cases:
+"Create a crossword puzzle using Dual Foundation terminology"
+"Generate a hidden item search featuring characters from Silent Architect"
+"Design a page with a word search and a cryptogram about Binary concepts"
+"Create a themed puzzle collection focused on The Forge"
+"Generate 5 different puzzle types all related to Lokivellian Ethics"
+"Design a comic strip page with two 4-panel comics"
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• What It Does:
+Selects appropriate puzzle types based on your request
+Generates puzzle content using authentic Lokivellian material
+Ensures puzzles are solvable and appropriately challenging
+Formats puzzles according to Dual Foundation standards
+Arranges multiple puzzles on pages (standard: 2 per page)
+Validates that all terminology and concepts are accurate
+Provides answer keys and solutions where applicable
+Output Examples:
+Individual puzzles of various types
+Complete puzzle pages with 2 puzzles each
+Themed puzzle collections
+Answer keys and solution guides
+Print-ready puzzle books
+Best Practices:
+Specify the puzzle types you want or let it choose based on your theme
+Provide clear guidance on which Lokivellian concepts to feature
+Request answer keys for all puzzles
+Consider your audience when setting difficulty levels
+Test puzzles yourself to ensure they're solvable and engaging
+Limitations:
+Some puzzle types work better with certain concepts than others
+Complex puzzles may require more specific direction
+Visual puzzles are limited by text-based generation
+📖 Publication & Writing Skills
+Tools for formatting, splitting, and publishing your Lokivellian philosophical works.
