@@ -2,6 +2,12 @@
 
 This repository contains original Lokivelli additions and derivative/operator-layer work.
 
+## Lokivelli authorship
+
+**Robert Michael Earlywine-Lucas (Lokivelli)**
+
+Author of the Lokivelli additions, operator layer, creative-calibration logic, queue/state behavior, route-lock rules, provenance layer, and associated modifications contained in this repository.
+
 Upstream material and concepts referenced by this repository include:
 
 - **O-Side Media — Higgsfield AI Prompt Skill**
