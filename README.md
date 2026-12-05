@@ -1,5 +1,7 @@
 # LOKIVELLIAN SKILLS
 
+![Lokivellian Skills banner](assets/brand/lokivellian-skills-banner.png)
+
 > **I may jack your skill and put my fingerprints on it, but I won't remove yours either.**
 
 Agent Skills-compatible operator skills built around additive integration, provenance, exact-scope execution, receipts, and creative overbuild.
