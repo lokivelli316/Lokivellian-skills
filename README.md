@@ -18,6 +18,24 @@ The first suite is a five-skill Higgsfield layer designed to sit **on top of**, 
 | SKL-HGF-004 | `asset-manifest-provenance-ledger` | SHA-256 asset lineage, prompt/model/source receipts |
 | SKL-HGF-005 | `kinetic-cinematic-seamless-looper` | 10–15s hero-loop design and autoplay-safe delivery |
 
+
+## Recovered Mistral Skill Library
+
+The repository also carries the recovered Mistral skill corpus as source-traceable packages:
+
+- **29 active skill definitions** recovered from the complete skills directory.
+- **2 of those 29** are upgraded to the higher-authority `ACTUAL SUPPLIED SKILLS — VERBATIM SOURCE` bodies.
+- **6 exact portable stack skills** recovered from their packaged skill archives:
+  - `lokivelli-lane-router`
+  - `sme-audit-discipline`
+  - `kdp-manuscript-forge`
+  - `round-tables-engine`
+  - `puzzle-forge-production`
+  - `chordme-panel`
+- **11 guide-only registry entries** remain non-active until their complete source bodies are recovered. No guessed replacement bodies are substituted.
+
+See `MISTRAL_LIBRARY_INDEX.md` and `MISTRAL_PROVENANCE.md` for the source map and recovery status.
+
 ## The Lokivelli creative layer
 
 Before mass production, explore. Stay on an unlimited-capable Higgsfield lane when it can satisfy the target. Generate materially different directions, not synonym swaps. Reject weak attempts without consuming final production slots. When a direction actually lands, promote the **actual generated result** to a style lock and use it as continuity evidence going forward.
