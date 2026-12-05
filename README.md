@@ -23,8 +23,8 @@ The first suite is a five-skill Higgsfield layer designed to sit **on top of**, 
 
 The repository also carries the recovered Mistral skill corpus as source-traceable packages:
 
-- **29 active skill definitions** recovered from the complete skills directory.
-- **2 of those 29** are upgraded to the higher-authority `ACTUAL SUPPLIED SKILLS — VERBATIM SOURCE` bodies.
+- **34 active skill definitions** recovered from the complete skills directory.
+- **2 of those 34** are upgraded to the higher-authority `ACTUAL SUPPLIED SKILLS — VERBATIM SOURCE` bodies.
 - **6 exact portable stack skills** recovered from their packaged skill archives:
   - `lokivelli-lane-router`
   - `sme-audit-discipline`
@@ -32,7 +32,7 @@ The repository also carries the recovered Mistral skill corpus as source-traceab
   - `round-tables-engine`
   - `puzzle-forge-production`
   - `chordme-panel`
-- **11 guide-only registry entries** remain non-active until their complete source bodies are recovered. No guessed replacement bodies are substituted.
+- **6 guide-only registry entries** remain non-active until their complete source bodies are recovered. No guessed replacement bodies are substituted.
 
 See `MISTRAL_LIBRARY_INDEX.md` and `MISTRAL_PROVENANCE.md` for the source map and recovery status.
 
