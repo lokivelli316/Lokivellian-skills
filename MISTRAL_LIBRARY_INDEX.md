@@ -4,13 +4,14 @@ Source registry: `Mistral skills.md`
 Complete-directory source: `complete-lokivellian-&-general-skills-directory.pdf`  
 Higher-authority verbatim source: `Prompt_1_of_8_Control_Plane__Actual_Skills__Interlock_Receipts.md`
 
-## Recovered active skill definitions (29)
+## Recovered active skill definitions (34)
 
 - `lokivellian-master-suite`
 - `lokivellian-project-hub`
 - `lokivellian-knowledge-graph`
 - `cross-reference-search`
 - `publication-pipeline`
+- `text-proofreader`
 - `lokivellian-proofreader`
 - `book-of-clashes-formatter`
 - `data-visualization`
@@ -19,7 +20,9 @@ Higher-authority verbatim source: `Prompt_1_of_8_Control_Plane__Actual_Skills__I
 - `research-synthesis`
 - `deep-research`
 - `doc-coauthoring`
+- `document-review`
 - `internal-comms`
+- `stakeholder-translator`
 - `canvas`
 - `canvas-react`
 - `prompt-builder`
@@ -30,8 +33,10 @@ Higher-authority verbatim source: `Prompt_1_of_8_Control_Plane__Actual_Skills__I
 - `cut-theory-derivations`
 - `simple-mode`
 - `dual-foundation-daily-forge`
+- `dual-foundation-puzzle-forge`
 - `skill-creator`
 - `vibe-work-onboarding`
+- `internal-search`
 - `userlibrary` (source name: `userLibrary`)
 - `canvas-search`
 - `canvas-summarizer`
@@ -56,20 +61,15 @@ These were recovered from their packaged skill bodies rather than reconstructed 
 
 See `LOKIVELLI-STACK-README.md` for the original stack order and doctrine.
 
-## Guide-only entries (11)
+## Guide-only entries (6)
 
 These are registered from the Mistral guide but are **not** represented as active `SKILL.md` packages until their full source bodies are recovered.
 
 - `terminology-guard`
-- `text-proofreader`
-- `document-review`
-- `stakeholder-translator`
 - `prompt-optimizer-085f8cd8381c`
-- `dual-foundation-puzzle-forge`
 - `feature-deep-app-architect`
 - `kalshi-odds-generator`
 - `skill-forge`
-- `internal-search`
 - `canvas-aggregator-6a7bb7467939`
 
 ## Recovery rule
