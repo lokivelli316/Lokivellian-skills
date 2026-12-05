@@ -1,12 +1,6 @@
 # NOTICE
 
-This repository contains original Lokivelli additions and derivative/operator-layer work.
-
-## Lokivelli authorship
-
-**Robert Michael Earlywine-Lucas (Lokivelli)**
-
-Author of the Lokivelli additions, operator layer, creative-calibration logic, queue/state behavior, route-lock rules, provenance layer, and associated modifications contained in this repository.
+This repository contains original additions and derivative/operator-layer work.
 
 Upstream material and concepts referenced by this repository include:
 
@@ -23,7 +17,7 @@ Upstream material and concepts referenced by this repository include:
   - License: MIT.
   - Higgsfield AI's copyright and attribution are not removed or reassigned.
 
-This repository's Lokivelli layer adds creative calibration, unlimited-first exploration,
+This repository's added layer includes creative calibration, unlimited-first exploration,
 style-lock custody, stateful continuation, route-lock auditing, asset provenance, queue
 idempotency, exact-scope completion gates, and other operator-specific behavior.
 
