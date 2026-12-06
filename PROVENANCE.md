@@ -32,3 +32,14 @@ Promotion from donor/reference material into a Lokivelli derivative must preserv
 7. verification receipt.
 
 No ownership laundering.
+
+
+## Omega social analytics lineage
+
+`omega-social-analytics` is classified `LOKIVELLI_ADDITIVE`.
+
+Internal donor artifact used to preserve the existing analytics behavior and vocabulary:
+- `Omega Hazard Analytics Dashboard 2x Weekly`
+- SHA-256: `1948c598e10d8da342d25cf7466e06ee01e7efcf250a3ef1da021202bc6b7c63`
+
+The skill also composes with the separately preserved recovered Mistral `data-analysis` and `data-visualization` definitions. Those source bodies remain attributed to their recorded Mistral recovery lineage; this additive skill does not rewrite or reclassify them.
