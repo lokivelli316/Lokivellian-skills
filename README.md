@@ -19,6 +19,10 @@ The first suite is a five-skill Higgsfield layer designed to sit **on top of**, 
 | SKL-HGF-005 | `kinetic-cinematic-seamless-looper` | 10–15s hero-loop design and autoplay-safe delivery |
 
 
+## Cross-stack analytics layer
+
+- `omega-social-analytics` — portable social-performance normalization, truth states, prompt/asset attribution, per-app-instance separation for Parallel Space, and receipt-aware routing for Nemo/Omega/MCP/site surfaces. It is additive to the recovered `data-analysis` and `data-visualization` skills rather than a replacement.
+
 ## Recovered Mistral Skill Library
 
 The repository also carries the recovered Mistral skill corpus as source-traceable packages:
