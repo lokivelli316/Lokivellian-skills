@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RaidTraps Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "repository",
+    "traps"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "repository": {
+      "type": "string"
+    },
+    "generated_from_run_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "traps": {
+      "type": "array",
+      "items": {
+        "$ref": "trap.schema.json"
+      }
+    },
+    "active_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "stale_reverify_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}
