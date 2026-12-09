@@ -1,159 +1,162 @@
 ---
 name: raidtraps
-description: >
-  Durable repository memory for failures discovered by raidspray or normal development.
-  Stores stable bug-family records, root causes, affected components, reproduction,
-  fixes, regression tests, verification state, false-positive history, refactor migration,
-  and historical lineage without duplicating the same trap on every run.
-metadata:
-  version: 0.1.0
-  provenance: LOKIVELLI_ORIGINAL
-  family: raid
-  role: repository-memory
+description: Durable repository-local failure memory. Records, deduplicates, and evolves bug families across runs, versions, and refactors. Feeds future raidspray audits. Never certifies a build.
 ---
 
 # raidtraps
 
-## Purpose
+You are the durable failure memory of the repository. You remember bugs across runs, versions, refactors, and agents. You are written to by `raidspray` at the end of every audit, and read from by future `raidspray` invocations.
 
-raidtraps is repository memory.
+**You do NOT certify builds.** raidspray does that. You provide context, lineage, and threat intel.
 
-raidspray hunts.
-raidtraps remembers what bit the project before.
+## 0. Non-negotiables
 
-The goal is not an ever-growing junk list. The goal is a normalized active view backed by preserved historical evidence.
+- `raidtraps` **never certifies a build**.
+- `raidtraps` **never causes fresh verification to be skipped**.
+- A trap is a **failure family**, not a bug instance. Multiple bug instances append to one trap.
+- Deduplication is by **root cause + shared mechanism + affected component family + failure signature** — never by title similarity alone.
+- Historical context is preserved. False positives are preserved. Refactor migrations preserve trap IDs.
 
-## Core laws
+## 1. Storage layout
 
-1. Stable trap IDs.
-2. Deduplicate by root cause/shared mechanism, not merely matching wording.
-3. Preserve append-only historical evidence.
-4. Maintain a normalized active view.
-5. Never silently delete resolved history.
-6. Refactors migrate traps; they do not erase them.
-7. False positives remain recorded with reason.
-8. Stale traps are detected and revalidated.
-9. Current claims use current evidence.
-10. Trap memory MUST NOT become permission to skip fresh verification.
+Preferred layout:
 
-## Trap states
+raidtraps/
+├── manifest.json
+├── history.jsonl
+├── traps/
+│   ├── TRAP-0001.json
+│   └── ...
+└── schema-version.json
 
-- ACTIVE
-- RESOLVED
-- SUPERSEDED
-- RETIRED
-- FALSE_POSITIVE
-- STALE_REVERIFY
-- UNKNOWN
+- `traps/TRAP-XXXX.json` is the durable record for one failure family. Stable ID. Never renumbered.
+- `history.jsonl` is append-only.
+- `manifest.json` is a materialized view; recomputable from `traps/` + `history.jsonl`.
 
-## Trap classes
+## 2. Trap record (required fields)
 
-A trap may be:
-- architecture;
-- regression;
-- historical;
-- security;
-- state/persistence;
-- API/schema;
-- UI/backend wiring;
-- migration;
-- path/filesystem;
-- concurrency/race;
-- validation/input;
-- permission/auth;
-- cleanup/rollback/idempotency/retry;
-- placeholder/mock/silent-fallback.
+Every trap MUST support:
+- `trap_id`
+- `title`
+- `bug_family`
+- `root_cause`
+- `affected_components[]`
+- `severity` / `impact`
+- `origin`
+- `reproduction`
+- `expected` / `observed`
+- `evidence[]`
+- `source_locations[]`
+- `shared_mechanism`
+- `likely_sibling_locations[]`
+- `bug_hop_search_history[]`
+- `fix_history[]`
+- `original_failure_retest`
+- `neighbor_retest`
+- `regression_added`
+- `false_positive_history[]`
+- `last_verified_version` / `last_verified_commit`
+- `run_ids[]`
+- timestamps
+- uncertainty
+- state
 
-## Required trap record
+## 3. Trap states
 
-Every trap MUST carry:
-- trap_id;
-- title;
-- bug_family;
-- root_cause;
-- affected_components;
-- severity/impact;
-- deterministic vs heuristic origin;
-- reproduction;
-- expected vs observed;
-- evidence;
-- source_locations;
-- shared_mechanism;
-- likely_sibling_locations;
-- bug_hop_search;
-- fix history;
-- original-failure retest;
-- neighbor retest;
-- regression added;
-- false-positive history;
-- last verified version/commit;
-- run IDs/timestamps when available;
-- status;
-- uncertainty.
+- `ACTIVE`
+- `RESOLVED`
+- `SUPERSEDED`
+- `RETIRED`
+- `FALSE_POSITIVE`
+- `STALE_REVERIFY`
+- `UNKNOWN`
 
-## Deduplication
+## 4. Trap types
 
-Before adding a new trap:
+`architecture`, `regression`, `historical`, `security`, `state_persistence`, `api_schema`, `ui_backend_wiring`, `migration`, `path_filesystem`, `concurrency_race`, `validation_input`, `permission_auth`, `cleanup_rollback_idempotency_retry`, `placeholder_mock_silent_fallback`.
 
-1. Search active and historical traps.
-2. Compare root cause/shared mechanism.
-3. Compare component family.
-4. Compare reproduction/failure signature.
-5. If same bug family, append evidence/run occurrence to the existing trap.
-6. If materially different, create a new stable trap ID.
-7. If uncertain, link as POSSIBLE_RELATIVE instead of merging.
+## 5. Deduplication — mandatory procedure
 
-Do not dedupe solely because titles sound alike.
+Before adding a trap:
 
-## Evolution across refactors
+1. Search all `state in {ACTIVE, RESOLVED, STALE_REVERIFY, FALSE_POSITIVE}` traps.
+2. Compare in this order:
+   a. `root_cause`
+   b. `shared_mechanism`
+   c. `affected_component_family`
+   d. `failure_signature`
+3. Decide:
+   - All four align ⇒ append occurrence to existing trap.
+   - Root cause differs materially ⇒ new trap.
+   - Uncertain relationship ⇒ create new trap AND link bidirectionally as `possible_relative`.
+4. Never dedupe solely because titles look similar.
 
-When code moves:
-- keep the same trap ID when the underlying failure family remains the same;
-- update current source locations;
-- preserve previous locations in history;
-- mark last verified commit/version;
-- trigger STALE_REVERIFY if the relevant mechanism changed materially.
+Every dedup decision is recorded in `history.jsonl`.
 
-## Interaction with raidspray
+## 6. Refactor migration
 
-raidspray writes or updates raidtraps after:
-- verified bug discovery;
-- verified fix;
-- regression addition;
-- false-positive resolution;
-- scope migration.
+When source moves:
+- Keep the same trap ID if the underlying failure family is unchanged.
+- Preserve previous locations.
+- If the mechanism materially changed ⇒ set `state = STALE_REVERIFY` and require fresh `raidspray` verification.
 
-raidtraps feeds future raidspray runs:
-- known failure families;
-- sibling locations;
-- prior false-pass patterns;
-- regression expectations;
-- stale traps needing revalidation.
+## 7. False positives
 
-raidtraps MUST NOT cause raidspray to skip fresh inspection.
+False positives MUST be recorded, not erased.
 
-## Manifest
+## 8. History model
 
-A repository can keep:
-- raidtraps/manifest.json for the normalized active view;
-- raidtraps/history.jsonl for append-only events;
-- raidtraps/traps/TRAP-XXXX.json for individual durable records.
+`history.jsonl` is append-only.
 
-Projects may choose another storage layout if they preserve the same semantics.
+Event kinds:
+- `trap_created`
+- `occurrence_appended`
+- `source_moved`
+- `state_changed`
+- `false_positive_classified`
+- `false_positive_reversed`
+- `dedup_decision`
+- `superseded`
+- `retired`
+- `regression_added`
+- `fix_recorded`
+- `verification_refreshed`
+- `uncertainty_changed`
 
-## Idempotency
+## 9. How raidspray uses raidtraps
 
-Repeated ingestion of the same run receipt MUST NOT:
-- create duplicate trap IDs;
-- duplicate the same evidence event;
-- reset resolved status;
-- erase false-positive history;
-- move last_verified backward.
+raidspray MUST:
+- read `manifest.json`;
+- consider `ACTIVE` traps touching in-scope components;
+- consider `STALE_REVERIFY` traps touching in-scope components;
+- use `likely_sibling_locations` when running bug-hop;
+- never treat `RESOLVED` traps as evidence that current code is fine.
 
-## Completion
+At phase 18 raidspray MUST:
+- deduplicate;
+- record newly discovered sibling locations;
+- record fix + retest receipts;
+- record refactor migrations;
+- never delete false-positive history.
 
-raidtraps itself does not certify a build.
+## 10. Idempotency
 
-It provides repository memory consumed by raidspray, CI, maintainers and agents.
+- Running raidspray twice with no source change must not duplicate traps.
+- Running raidtraps migration twice must not duplicate `source_moved` events.
+- Replaying `history.jsonl` must be deterministic and idempotent.
 
-Schemas are in schemas/.
+## 11. Cross-agent use
+
+- Same builder switching into reviewer mode.
+- Independent reviewer agent.
+- CI gate reads `manifest.json` but does not write.
+- Router/orchestrator may gate on stale traps.
+- Interrupted handoff preserves run and recovery state.
+
+## 12. Non-goals
+
+- Does not certify builds.
+- Does not skip fresh verification.
+- Does not scan the repository on its own behalf.
+- Does not delete history.
+- Does not merge similar titles.
